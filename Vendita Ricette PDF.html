@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Mie Ricette - Vendita PDF</title>
+    <style>
+        :root {
+            --color-bg-primary: #fcfcf9;
+            --color-bg-secondary: #fffffe;
+            --color-text-primary: #13343b;
+            --color-text-secondary: #626c7c;
+            --color-primary: #21808d;
+            --color-primary-hover: #1d7480;
+            --color-border: rgba(94, 82, 64, 0.2);
+            --color-card-bg: #ffffff;
+            --color-success: #21808d;
+            --color-error: #c0152f;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-bg-primary: #1f2121;
+                --color-bg-secondary: #262828;
+                --color-text-primary: #f5f5f5;
+                --color-text-secondary: #a7a9a9;
+                --color-primary: #32b8c6;
+                --color-primary-hover: #2da6b2;
+                --color-border: rgba(119, 124, 124, 0.3);
+                --color-card-bg: #262828;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: var(--color-card-bg);
+            border-bottom: 1px solid var(--color-border);
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--color-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            color: var(--color-text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-bg-secondary);
+        }
+
+        .admin-panel {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--color-text-primary);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: 2px solid var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .recipe-card {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .recipe-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .recipe-content {
+            padding: 20px;
+        }
+
+        .recipe-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--color-text-primary);
+        }
+
+        .recipe-description {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .recipe-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .recipe-price {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .recipe-category {
+            background: var(--color-bg-secondary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+        }
+
+        .recipe-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        .btn-buy {
+            flex: 1;
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-buy:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .btn-delete {
+            background: var(--color-error);
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #9a1126;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--color-text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .cart-summary {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 25px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-total {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--color-success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab:hover {
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .recipes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header-actions {
+                width: 100%;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🍕 Le Mie Ricette</h1>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="toggleView('customer')">Vista Cliente</button>
+                <button class="btn btn-secondary" onclick="toggleView('admin')">Gestione Ricette</button>
+                <button class="btn btn-primary" onclick="viewCart()">
+                    🛒 Carrello (<span id="cartCount">0</span>)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Admin Panel -->
+        <div id="adminPanel" class="admin-panel">
+            <h2 style="margin-bottom: 20px;">Aggiungi Nuova Ricetta</h2>
+            <form id="recipeForm" onsubmit="addRecipe(event)">
+                <div class="form-group">
+                    <label for="title">Titolo Ricetta *</label>
+                    <input type="text" id="title" required placeholder="es. Pizza Margherita Napoletana">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Descrizione *</label>
+                    <textarea id="description" required placeholder="Descrivi la ricetta, ingredienti principali, difficoltà..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="price">Prezzo (€) *</label>
+                        <input type="number" id="price" step="0.01" min="0" required placeholder="9.99">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Categoria *</label>
+                        <select id="category" required>
+                            <option value="">Seleziona categoria</option>
+                            <option value="Primi Piatti">Primi Piatti</option>
+                            <option value="Secondi Piatti">Secondi Piatti</option>
+                            <option value="Dolci">Dolci</option>
+                            <option value="Pizza">Pizza</option>
+                            <option value="Antipasti">Antipasti</option>
+                            <option value="Contorni">Contorni</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="pdfUrl">URL del PDF *</label>
+                    <input type="url" id="pdfUrl" required placeholder="https://esempio.com/ricetta.pdf">
+                </div>
+
+                <div class="form-group">
+                    <label for="imageEmoji">Emoji Rappresentativa</label>
+                    <input type="text" id="imageEmoji" maxlength="2" placeholder="🍕" style="font-size: 1.5rem;">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Pubblica Ricetta</button>
+            </form>
+        </div>
+
+        <!-- Customer View -->
+        <div id="customerPanel">
+            <div class="tabs">
+                <button class="tab active" onclick="filterRecipes('all')">Tutte</button>
+                <button class="tab" onclick="filterRecipes('Pizza')">Pizza</button>
+                <button class="tab" onclick="filterRecipes('Primi Piatti')">Primi</button>
+                <button class="tab" onclick="filterRecipes('Dolci')">Dolci</button>
+                <button class="tab" onclick="filterRecipes('Secondi Piatti')">Secondi</button>
+            </div>
+
+            <div id="recipesGrid" class="recipes-grid"></div>
+
+            <div class="empty-state" id="emptyState">
+                <div class="empty-state-icon">📖</div>
+                <h3>Nessuna ricetta disponibile</h3>
+                <p>Aggiungi la tua prima ricetta usando il pannello di gestione</p>
+            </div>
+        </div>
+
+        <!-- Cart Summary (Modal) -->
+        <div id="cartModal" class="hidden" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999; display: flex; align-items: center; justify-content: center;">
+            <div class="cart-summary" style="max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Il Tuo Carrello</h2>
+                    <button class="btn btn-secondary btn-small" onclick="closeCart()">✕</button>
+                </div>
+                <div id="cartItems"></div>
+                <div class="cart-total">
+                    <span>Totale:</span>
+                    <span id="cartTotal">€0.00</span>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="checkout()">
+                    Procedi al Pagamento
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let recipes = [];
+        let cart = [];
+        let currentFilter = 'all';
+
+        // Initialize app
+        function init() {
+            loadRecipes();
+            renderRecipes();
+            updateCartCount();
+            toggleView('customer');
+        }
+
+        // Load recipes
+        function loadRecipes() {
+            const stored = localStorage.getItem('recipes');
+            if (stored) {
+                recipes = JSON.parse(stored);
+            }
+        }
+
+        // Save recipes
+        function saveRecipes() {
+            localStorage.setItem('recipes', JSON.stringify(recipes));
+        }
+
+        // Add recipe
+        function addRecipe(event) {
+            event.preventDefault();
+
+            const recipe = {
+                id: Date.now(),
+                title: document.getElementById('title').value,
+                description: document.getElementById('description').value,
+                price: parseFloat(document.getElementById('price').value),
+                category: document.getElementById('category').value,
+                pdfUrl: document.getElementById('pdfUrl').value,
+                emoji: document.getElementById('imageEmoji').value || '📄'
+            };
+
+            recipes.push(recipe);
+            saveRecipes();
+            renderRecipes();
+            showNotification('Ricetta aggiunta con successo!');
+            document.getElementById('recipeForm').reset();
+        }
+
+        // Delete recipe
+        function deleteRecipe(id) {
+            if (confirm('Sei sicuro di voler eliminare questa ricetta?')) {
+                recipes = recipes.filter(r => r.id !== id);
+                saveRecipes();
+                renderRecipes();
+                showNotification('Ricetta eliminata');
+            }
+        }
+
+        // Filter recipes
+        function filterRecipes(category) {
+            currentFilter = category;
+            
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderRecipes();
+        }
+
+        // Render recipes
+        function renderRecipes() {
+            const grid = document.getElementById('recipesGrid');
+            const emptyState = document.getElementById('emptyState');
+            
+            const filteredRecipes = currentFilter === 'all' 
+                ? recipes 
+                : recipes.filter(r => r.category === currentFilter);
+
+            if (filteredRecipes.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filteredRecipes.map(recipe => `
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        ${recipe.emoji}
+                    </div>
+                    <div class="recipe-content">
+                        <h3 class="recipe-title">${recipe.title}</h3>
+                        <p class="recipe-description">${recipe.description}</p>
+                        <div class="recipe-meta">
+                            <span class="recipe-price">€${recipe.price.toFixed(2)}</span>
+                            <span class="recipe-category">${recipe.category}</span>
+                        </div>
+                        <div class="recipe-actions">
+                            <button class="btn btn-buy btn-small" onclick="addToCart(${recipe.id})">
+                                Aggiungi al Carrello
+                            </button>
+                            <button class="btn btn-delete btn-small" onclick="deleteRecipe(${recipe.id})">
+                                🗑️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add to cart
+        function addToCart(recipeId) {
+            const recipe = recipes.find(r => r.id === recipeId);
+            if (recipe) {
+                cart.push(recipe);
+                updateCartCount();
+                showNotification('Aggiunto al carrello!');
+            }
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        // View cart
+        function viewCart() {
+            const modal = document.getElementById('cartModal');
+            const itemsContainer = document.getElementById('cartItems');
+            const totalElement = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p style="text-align: center; color: var(--color-text-secondary);">Il carrello è vuoto</p>';
+                totalElement.textContent = '€0.00';
+            } else {
+                itemsContainer.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <span>${item.emoji} ${item.title}</span>
+                        <span style="display: flex; gap: 10px; align-items: center;">
+                            <strong>€${item.price.toFixed(2)}</strong>
+                            <button class="btn-secondary btn-small" onclick="removeFromCart(${index})" style="padding: 4px 8px;">✕</button>
+                        </span>
+                    </div>
+                `).join('');
+
+                const total = cart.reduce((sum, item) => sum + item.price, 0);
+                totalElement.textContent = `€${total.toFixed(2)}`;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        // Remove from cart
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCount();
+            viewCart();
+            showNotification('Rimosso dal carrello');
+        }
+
+        // Close cart
+        function closeCart() {
+            document.getElementById('cartModal').classList.add('hidden');
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Il carrello è vuoto!');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            const items = cart.map(item => item.title).join(', ');
+            
+            alert(`Procedi al pagamento:\n\nRicette: ${items}\n\nTotale: €${total.toFixed(2)}\n\nIntegra qui il tuo sistema di pagamento (PayPal, Stripe, etc.)`);
+            
+            // Download PDFs
+            cart.forEach(item => {
+                window.open(item.pdfUrl, '_blank');
+            });
+
+            cart = [];
+            updateCartCount();
+            closeCart();
+            showNotification('Grazie per l\'acquisto!');
+        }
+
+        // Toggle view
+        function toggleView(view) {
+            const adminPanel = document.getElementById('adminPanel');
+            const customerPanel = document.getElementById('customerPanel');
+
+            if (view === 'admin') {
+                adminPanel.classList.remove('hidden');
+                customerPanel.classList.add('hidden');
+            } else {
+                adminPanel.classList.add('hidden');
+                customerPanel.classList.remove('hidden');
+            }
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
+
